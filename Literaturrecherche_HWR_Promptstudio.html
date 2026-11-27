@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Kriminologie & Kriminalprävention · HWR / ORBISplus · Recherche-Cockpit</title>
+  <style>
+    :root { --navy:#12283e; --navy2:#203d55; --teal:#176f70; --teal2:#087d80; --mist:#edf4f3; --paper:#ffffff; --cream:#f5f7f9; --ink:#14273a; --sub:#55677a; --line:#d9e3e8; --focus:#9bded4; --warn:#fff6e3; --warnline:#e2c489; --shadow:0 14px 34px rgba(20,43,57,.07); }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--cream); color:var(--ink); font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,sans-serif; }
+    button,input,select,textarea { font:inherit; }
+    button { cursor:pointer; }
+    button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible { outline:3px solid var(--focus); outline-offset:2px; }
+    .masthead { background:linear-gradient(122deg,#11263a 10%,#193b4a 67%,#176b71 160%); color:#fff; padding:32px 0 38px; }
+    .wrap { max-width:1220px; padding:0 22px; margin:auto; }
+    .eyebrow { color:#a4e1df; text-transform:uppercase; letter-spacing:.18em; font-weight:750; font-size:11px; }
+    .masthead h1 { font-size:clamp(1.65rem,3.8vw,2.65rem); line-height:1.12; letter-spacing:-.025em; margin:9px 0 13px; font-weight:780; }
+    .masthead p { max-width:740px; color:#d4e1ea; margin:0; font-size:15px; }
+    .mast-actions { display:flex; gap:11px; flex-wrap:wrap; margin-top:20px; }
+    .mast-actions a { display:inline-flex; align-items:center; color:#e7fafa; text-decoration:none; border:1px solid #65848b; border-radius:999px; padding:7px 13px; font-size:13px; }
+    .mast-actions a:hover { background:rgba(255,255,255,.12); }
+    main { margin-top:-13px; padding-bottom:44px; }
+    .workspace { display:grid; grid-template-columns: minmax(0,1.1fr) minmax(360px,.9fr); align-items:start; gap:20px; }
+    .card { background:var(--paper); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); overflow:hidden; }
+    .cardhead { padding:20px 24px 15px; border-bottom:1px solid var(--line); display:flex; gap:12px; justify-content:space-between; align-items:center; }
+    .cardhead h2 { font-size:18px; letter-spacing:-.012em; margin:0; }
+    .cardhead p { color:var(--sub); font-size:12px; margin:4px 0 0; }
+    .step { background:#e8f5f2; border-radius:7px; padding:4px 8px; color:#146164; font-weight:750; font-size:12px; white-space:nowrap; }
+    .inner { padding:21px 24px 25px; }
+    .field { margin-bottom:19px; }
+    .field > label, .field > .label { display:block; font-size:13px; font-weight:750; margin-bottom:7px; }
+    .req { color:#ab5737; }
+    .help { font-size:12px; color:var(--sub); margin:6px 0 0; }
+    input[type=text],select,textarea { color:var(--ink); background:#fff; border:1px solid #bfccd4; border-radius:9px; padding:11px 12px; width:100%; transition:border .15s; }
+    textarea { min-height:100px; resize:vertical; }
+    textarea[name=question] { min-height:122px; }
+    input[type=text]:focus,select:focus,textarea:focus { border-color:var(--teal); }
+    .two { display:grid; grid-template-columns:1fr 1fr; gap:15px; }
+    .pillset { display:flex; flex-wrap:wrap; gap:7px; }
+    .pill { position:relative; display:inline-flex; }
+    .pill input { position:absolute; opacity:0; inset:0; width:100%; height:100%; cursor:pointer; }
+    .pill span { border:1px solid #cbd8dd; color:#264353; border-radius:100px; padding:7px 11px; display:inline-flex; align-items:center; background:#fbfdfe; font-size:12px; font-weight:650; }
+    .pill input:checked + span { color:#07595d; background:#dff3ee; border-color:#70bdb4; }
+    .pill input:focus-visible + span { outline:3px solid var(--focus); }
+    .checklist { display:grid; gap:8px; grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .check { display:flex; align-items:flex-start; gap:9px; font-size:13px; line-height:1.35; }
+    .check input { accent-color:var(--teal); margin-top:3px; flex:0 0 auto; }
+    .softband { border-radius:12px; padding:14px 15px; margin:9px 0 20px; background:var(--mist); border:1px solid #d2e8e5; }
+    .softband h3 { font-size:13px; margin:0 0 7px; }
+    .softband p { font-size:12px; margin:0; color:#37545b; }
+    .actions { display:flex; flex-wrap:wrap; gap:9px; }
+    .btn { border-radius:9px; border:1px solid #b9cdd3; padding:10px 13px; display:inline-flex; justify-content:center; align-items:center; gap:7px; font-weight:750; font-size:13px; background:#fff; color:#234458; text-decoration:none; }
+    .btn-primary { border-color:var(--teal); background:var(--teal); color:white; }
+    .btn-primary:hover { background:#095c60; }
+    .btn-light:hover { background:#eef6f6; }
+    .btn:disabled { cursor:not-allowed; opacity:.55; }
+    .aside { position:sticky; top:18px; }
+    .output { width:100%; min-height:435px; color:#273f4e; border:1px solid #b9cbd1; background:#f9fbfb; border-radius:10px; padding:13px; font-size:12px; line-height:1.65; resize:vertical; font-family:ui-monospace,SFMono-Regular,Consolas,Monaco,monospace; }
+    .status { min-height:23px; font-size:12px; color:var(--sub); margin-top:9px; }
+    .status.success { color:#0c7467; }
+    .status.error { color:#a2432a; }
+    .notice { background:var(--warn); border:1px solid var(--warnline); padding:15px 16px; border-radius:12px; font-size:12px; color:#654d2b; line-height:1.55; margin-top:18px; }
+    .notice strong { color:#5a411a; }
+    .micro { font-size:12px; color:var(--sub); margin-top:13px; }
+    .quicklinks { display:grid; gap:8px; padding:0; list-style:none; margin:0; }
+    .quicklinks a { display:flex; justify-content:space-between; gap:10px; text-decoration:none; color:#126b71; padding:9px 11px; border-radius:8px; background:#f4faf9; font-weight:680; font-size:13px; }
+    .quicklinks a:hover { background:#e6f3ef; }
+    .muted { color:var(--sub); }
+    .libgrid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .libchoice { display:flex; align-items:flex-start; gap:9px; border:1px solid var(--line); padding:12px; border-radius:10px; cursor:pointer; background:#fafdfc; }
+    .libchoice:has(input:checked) { border-color:#70bdb4; background:#f0faf7; }
+    .libchoice input { accent-color:var(--teal); margin-top:3px; }
+    .libchoice strong,.libchoice small { display:block; }
+    .libchoice strong { font-size:13px; } .libchoice small { color:var(--sub); font-size:11px; margin-top:3px; }
+    .readme { margin-top:22px; }
+    .readme h2 { font-size:21px; margin:0; } .readme h3 { font-size:16px; margin:0 0 10px; }
+    .readme p,.readme li { font-size:13px; line-height:1.7; } .readme ol,.readme ul { padding-left:22px; }
+    .readme li { margin:6px 0; } .readme h4 { font-size:14px; margin:16px 0 6px; }
+    .readme-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .readmepanel { padding:17px; background:#f9fbfc; border:1px solid var(--line); border-radius:12px; }
+    .readme code { font-size:12px; padding:2px 4px; background:#eaf1f2; border-radius:4px; overflow-wrap:anywhere; }
+    .readme a { color:#126b71; } .readme .workflow { background:#eff8f5; border:1px solid #cde6e0; border-radius:12px; padding:12px 18px; }
+    .access-table { width:100%; border-collapse:collapse; font-size:12px; margin:10px 0; }
+    .access-table th,.access-table td { border-bottom:1px solid var(--line); padding:10px 9px; text-align:left; vertical-align:top; }
+    .access-table th { color:#284d56; background:#edf4f3; }
+    .scroller { overflow-x:auto; }
+    details { border-top:1px solid var(--line); margin-top:13px; padding-top:13px; }
+    details summary { font-size:14px; font-weight:750; color:#225760; cursor:pointer; }
+    .tagline { display:inline-block; color:#b7ece8; font-size:12px; font-weight:700; margin-bottom:2px; }
+
+    footer { margin:28px 0; font-size:12px; color:#6a7c8b; }
+    .streak { height:5px; background:linear-gradient(90deg,#20475c 0%,#0a7476 55%,#7ec0b9 100%); }
+    @media(max-width:900px){ .workspace { grid-template-columns:1fr; } .aside { position:static; } .output { min-height:300px; } }
+    @media(max-width:680px){ .readme-grid,.libgrid { grid-template-columns:1fr; } }
+    @media(max-width:560px){ .masthead { padding:26px 0 36px; } .wrap { padding:0 13px; } .inner { padding:16px; } .cardhead { padding:17px; } .two,.checklist { grid-template-columns:1fr; } .actions>.btn { flex:1 1 auto; } }
+    @media print { .masthead, .card:first-child, .actions, .quicklinks { display:none !important; } .workspace { display:block; } .card { border:0; box-shadow:none; } .output { height:auto; min-height:700px; } }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <div class="eyebrow">Research desk · Kriminologie · Arbeitsversion 2.3</div>
+      <h1>Literaturrecherche-Cockpit</h1>
+      <div class="tagline">M.A. Kriminologie und Kriminalprävention · HWR Berlin</div>
+      <p>Wissenschaftliche Literaturrecherche für Kriminologie und Kriminalprävention – mit dem erweiterten Fernzugriff deiner HWR-Immatrikulation, den E-Medien der Landesbibliothek Oldenburg, ORBISplus und offenen Fachquellen. Rechercheauftrag formulieren, mit ChatGPT recherchieren, bei Bedarf optionale Werkzeuge hinzunehmen.</p>
+      <nav class="mast-actions" aria-label="Bibliothekslinks">
+        <a href="https://www.hwr-berlin.de/hwr-berlin/serviceeinrichtungen/bibliotheken/literaturrecherche/" target="_blank" rel="noopener noreferrer">HWR · HoWeR und Literaturrecherche ↗</a>
+        <a href="https://plus.orbis-oldenburg.de/" target="_blank" rel="noopener noreferrer">ORBISplus · Oldenburg ↗</a>
+        <a href="#setup">Schnellstart · ChatGPT ohne Zusatz-App ↓</a>
+        <a href="#readme">README · Agentische Recherche ↓</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="workspace">
+      <section class="card" aria-labelledby="auftragTitle">
+        <div class="streak"></div>
+        <div class="cardhead">
+          <div><h2 id="auftragTitle">Forschungsauftrag</h2><p>Keine automatische Anmeldung. Formulareingaben werden nicht an einen Server gesendet.</p></div>
+          <span class="step">01 · Eingabe</span>
+        </div>
+        <form class="inner" id="researchForm" novalidate>
+          <div class="field">
+            <label for="project">Arbeitstitel</label>
+            <input type="text" id="project" name="project" placeholder="z. B. Evaluation kommunaler Jugendgewaltprävention">
+          </div>
+          <div class="field">
+            <label for="question">Forschungsfrage / Auftrag <span class="req">*</span></label>
+            <textarea id="question" name="question" required placeholder="Wie wirksam sind kommunale Maßnahmen zur Prävention von Jugendgewalt? Welche Wirkungen sind empirisch kausal belegt?"></textarea>
+          </div>
+          <div class="field">
+            <label for="subquestions">Unterfragen und Untersuchungsgrenzen</label>
+            <textarea id="subquestions" name="subquestions" placeholder="Je Zeile eine Frage: Welche Programme wurden kontrolliert evaluiert? Welche Zielgruppen profitieren? Welche Verzerrungen sind möglich?"></textarea>
+          </div>
+          <div class="two">
+            <div class="field">
+              <label for="type">Recherchemethode</label>
+              <select id="type" name="type">
+                <option value="Kritische Literaturübersicht">Kritische Literaturübersicht</option>
+                <option value="Evaluation kriminalpräventiver Maßnahmen">Evaluation / Wirksamkeitsforschung</option>
+                <option value="Empirische Kriminologie / quantitative und qualitative Sozialforschung">Empirische Kriminologie</option>
+                <option value="Theoriegeleitete Analyse kriminologischer Erklärungsmodelle">Kriminologische Theorien</option>
+                <option value="Scoping Review / Forschungsstand">Scoping Review / Forschungsstand</option>
+                <option value="Juristische Literatur- und Rechtsprechungsrecherche">Recht & Rechtsprechung</option>
+                <option value="Systematische Evidenzprüfung">Systematische Evidenzprüfung</option>
+                <option value="Quellenübergreifende OSINT-Fachrecherche">Kriminologisch relevante OSINT-Recherche</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="depth">Recherchetiefe</label>
+              <select id="depth" name="depth">
+                <option value="Vertieft: relevante Literatur systematisch recherchieren, Kernergebnisse vergleichen">Vertieft (Standard)</option>
+                <option value="Orientierend: wichtigste Grundlagen und 5–10 belastbare Kernquellen">Schnellüberblick</option>
+                <option value="Deep Dive: breite Suche, Gegenpositionen, Forschungslücken und Evidenzmatrix">Deep Dive</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="mode">Wie soll die Recherche ausgeführt werden?</label>
+            <select id="mode" name="mode">
+              <option value="hybrid">ChatGPT – Webrecherche + Bibliotheksnachweise (Standard)</option>
+              <option value="public">ChatGPT – nur öffentliche Recherche</option>
+              <option value="agent">ChatGPT Work – Browsernavigation, sofern verfügbar</option>
+            </select>
+            <p class="help"><strong>Standard: ChatGPT allein.</strong> Eine zusätzliche App ist nicht erforderlich. Für echte Navigation in geschützten Portalen kann ChatGPT Work helfen, sofern für das Konto verfügbar; ein gewöhnlicher Chat hat keinen automatischen Login. <a href="#setup">Schnellstart und Einrichtung</a>.</p>
+          </div>
+          <div class="field">
+            <span class="label">Optionale Erweiterungen (nicht nötig für die Standardrecherche)</span>
+            <div class="libgrid">
+              <label class="libchoice"><input type="checkbox" name="tools" value="tinyfish"><span><strong>TinyFish · optional</strong><small>Zusätzliche Browserautomatisierung; möglicherweise nutzungsabhängige Kosten</small></span></label>
+              <label class="libchoice"><input type="checkbox" name="tools" value="scite"><span><strong>Scite · optional</strong><small>Vertiefte Zitationsanalyse; ggf. separates kostenpflichtiges Konto</small></span></label>
+            </div>
+            <p class="help"><strong>Beide Häkchen bleiben standardmäßig aus.</strong> Nur aktivieren, wenn der Dienst tatsächlich verbunden ist und du die Konditionen akzeptiert hast. <a href="#setup">Optionale Einrichtung und Test</a>.</p>
+          </div>
+          <div class="field">
+            <span class="label">Welche Bibliotheksportale sollen einbezogen werden?</span>
+            <div class="libgrid">
+              <label class="libchoice"><input type="checkbox" name="libraries" value="hwr" checked><span><strong>HWR Berlin · HoWeR</strong><small>HWR-Studierendenstatus · EZProxy · externe Fachdatenbanken</small></span></label>
+              <label class="libchoice"><input type="checkbox" name="libraries" value="orbis" checked><span><strong>Oldenburg · ORBISplus</strong><small>Ausweis Landesbibliothek · E-Books zu Hause · gemeinsamer Katalog</small></span></label>
+            </div>
+            <div class="field" style="margin-top:14px;margin-bottom:0">
+              <label for="orbisStatus">ORBISplus · tatsächlicher Zugriffsstatus</label>
+              <select id="orbisStatus" name="orbisStatus">
+                <option value="ORBIS-Ausweis durch die Landesbibliothek Oldenburg ausgestellt (Heimatbibliothek LBO); Fernzugriff auf lizenzierte E-Medien der LBO mit ORBIS-Daten grundsätzlich möglich, je nach Lizenz" selected>Ausweis Landesbibliothek Oldenburg (mein Zugang)</option>
+                <option value="ORBIS-Ausweis der Landesbibliothek Oldenburg; Fernzugriff auf einzelne E-Medien muss technisch geprüft werden">LBO-Ausweis · Login/Zugriff prüfen</option>
+                <option value="Externer ORBIS-Ausweis einer anderen Verbundbibliothek; Freischaltung bei LBO ungeklärt">Externer ORBIS-Ausweis · LBO nicht geprüft</option>
+                <option value="Universitätskennung der Universität Oldenburg vorhanden; OpenAthens-Berechtigung prüfen">Uni Oldenburg · zusätzlich Uni-Login</option>
+              </select>
+              <p class="help">Voreingestellt ist dein Ausweis der Landesbibliothek Oldenburg. Sie gewährt mit ORBIS-Nutzerdaten Fernzugriff auf ihre lizenzierten E-Medien; Uni-Oldenburg-Lizenzen sind davon zu unterscheiden.</p>
+            </div>
+          </div>
+          <div class="two">
+            <div class="field">
+              <label for="period">Veröffentlichungszeitraum</label>
+              <select id="period" name="period">
+                <option value="Keine feste zeitliche Grenze; neuere Studien priorisieren, historische Schlüsselarbeiten einbeziehen">Ohne starre Grenze</option>
+                <option value="Letzte 3 Jahre ab dem Recherchedatum">Letzte 3 Jahre</option>
+                <option value="Letzte 5 Jahre ab dem Recherchedatum">Letzte 5 Jahre</option>
+                <option value="Letzte 10 Jahre ab dem Recherchedatum">Letzte 10 Jahre</option>
+                <option value="Nur seit 2020">Seit 2020</option>
+                <option value="Primär historische und grundlegende Literatur">Historisch / Grundlagen</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="language">Literatursprache</label>
+              <select id="language" name="language">
+                <option value="Deutsch und Englisch; Ergebnisse auf Deutsch">Deutsch & Englisch</option>
+                <option value="Deutsch; englische Quellen nur wenn relevant">Vorwiegend Deutsch</option>
+                <option value="Englisch; Ergebnisse auf Deutsch">Vorwiegend Englisch</option>
+                <option value="Mehrsprachig; relevante Quellen unabhängig von der Sprache">Mehrsprachig</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="context">Zusatzkontext, Hypothesen, Ausschlüsse</label>
+            <textarea id="context" name="context" placeholder="Bevölkerungsgruppe, Deliktart, Region, Präventionsstufe, Datensatz, theoretischer Ansatz, Abgrenzung, gewünschte Zitierweise …"></textarea>
+          </div>
+          <div class="field">
+            <span class="label">Quellenprioritäten</span>
+            <div class="checklist">
+              <label class="check"><input type="checkbox" name="sources" value="Metaanalysen und systematische Reviews" checked>Metaanalysen / Reviews</label>
+              <label class="check"><input type="checkbox" name="sources" value="Peer-reviewte Fachaufsätze" checked>Peer-reviewte Studien</label>
+              <label class="check"><input type="checkbox" name="sources" value="Open Access / wissenschaftliche Repositorien" checked>Open Access</label>
+              <label class="check"><input type="checkbox" name="sources" value="Fachinformationsdienst Kriminologie und kriminologische Fachportale" checked>FID Kriminologie</label>
+              <label class="check"><input type="checkbox" name="sources" value="Juristische Datenbanken, Rechtsquellen und Rechtsprechung">Juris / Beck / Recht</label>
+              <label class="check"><input type="checkbox" name="sources" value="PKS, Dunkelfeldstudien, Kriminalstatistik, KFN und offizielle Fachberichte">PKS / Dunkelfeld / KFN</label>
+              <label class="check"><input type="checkbox" name="sources" value="Dissertationen, Monografien und Sammelbände">Bücher / Dissertationen</label>
+              <label class="check"><input type="checkbox" name="sources" value="Internationale Studien und Vergleichsstudien">Internationale Forschung</label>
+            </div>
+          </div>
+          <div class="field">
+            <span class="label">Gewünschte Ausgabe</span>
+            <div class="pillset" role="group" aria-label="Ergebnisformat">
+              <label class="pill"><input type="radio" name="output" value="Kommentierte Bibliografie" checked><span>Bibliografie</span></label>
+              <label class="pill"><input type="radio" name="output" value="Wissenschaftliches Dossier"><span>Dossier</span></label>
+              <label class="pill"><input type="radio" name="output" value="Evidenzmatrix mit Quellenbewertung"><span>Evidenzmatrix</span></label>
+              <label class="pill"><input type="radio" name="output" value="Kurzer Forschungsbericht"><span>Kurzbericht</span></label>
+            </div>
+          </div>
+          <div class="softband">
+            <h3>Trennung von Fund und Beleg</h3>
+            <p>Jede Quelle erhält einen transparenten Prüfstatus. Empirische Wirkungsnachweise, Korrelationen, theoretische Annahmen und kriminalstatistische Hellfelddaten werden auseinandergehalten. Es dürfen keine Titel, DOIs, Seitenzahlen oder Zugangsrechte erfunden werden.</p>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary" type="submit">Rechercheprompt erzeugen</button>
+            <button class="btn btn-light" type="button" id="sample">Beispiel Jugendgewalt</button>
+            <button class="btn btn-light" type="button" id="sample2">Beispiel Crime-as-a-Service</button>
+            <button class="btn btn-light" type="reset">Leeren</button>
+          </div>
+        </form>
+      </section>
+      <aside class="aside" aria-label="Generierter Prompt und Recherchezugänge">
+        <section class="card" aria-labelledby="promptTitle">
+          <div class="streak"></div>
+          <div class="cardhead"><div><h2 id="promptTitle">Fertiger Rechercheprompt</h2><p>Zum Kopieren und in diesem Chat absenden.</p></div><span class="step">02 · Starten</span></div>
+          <div class="inner">
+            <label class="label" for="prompt">Prompt-Vorschau</label>
+            <textarea id="prompt" class="output" readonly placeholder="Trage links einen Auftrag ein und klicke auf „Rechercheprompt erzeugen“."></textarea>
+            <div id="status" class="status" aria-live="polite"></div>
+            <div class="actions">
+              <button id="copy" class="btn btn-primary" type="button" disabled>Prompt kopieren</button>
+              <button id="download" class="btn btn-light" type="button" disabled>Als .txt speichern</button>
+              <a class="btn btn-light" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT öffnen ↗</a>
+            </div>
+            <p class="micro"><b>Standard ohne Zusatzkosten:</b> Prompt kopieren → in ChatGPT einfügen → Recherche starten. Für unterstützte Browserarbeit optional <b>ChatGPT Work</b> wählen und selbst bei HWR / ORBISplus anmelden, wenn möglich und zulässig. TinyFish und Scite sind freiwillig. <a href="#readme">Vollständige README lesen</a>.</p>
+          </div>
+        </section>
+        <section class="card" style="margin-top:18px" aria-labelledby="linksTitle">
+          <div class="cardhead"><div><h2 id="linksTitle">Bibliotheks-Zugänge</h2><p>Offizielle Portale und Zugangserklärungen für beide Systeme.</p></div></div>
+          <div class="inner">
+            <ul class="quicklinks">
+              <li><a href="https://www.hwr-berlin.de/hwr-berlin/serviceeinrichtungen/bibliotheken/literaturrecherche/" target="_blank" rel="noopener noreferrer">HoWeR · Recherchestart <span>↗</span></a></li>
+              <li><a href="https://www.hwr-berlin.de/hwr-berlin/serviceeinrichtungen/bibliotheken/literaturrecherche/online-datenbank/" target="_blank" rel="noopener noreferrer">Datenbanken / Zugangsarten <span>↗</span></a></li>
+              <li><a href="https://www.hwr-berlin.de/hwr-berlin/serviceeinrichtungen/bibliotheken/themen-a-z/" target="_blank" rel="noopener noreferrer">Fernzugriff / EZProxy / Bibliothekskonto <span>↗</span></a></li>
+              <li><a href="https://www.hwr-berlin.de/hwr-berlin/serviceeinrichtungen/bibliotheken/" target="_blank" rel="noopener noreferrer">Hochschulbibliothek HWR Berlin <span>↗</span></a></li>
+              <li><a href="https://plus.orbis-oldenburg.de/" target="_blank" rel="noopener noreferrer">ORBISplus · gemeinsamer Suchkatalog <span>↗</span></a></li>
+              <li><a href="https://uol.de/bis/literatur-suchen/zugriff-auf-volltexte-ueber-openathens" target="_blank" rel="noopener noreferrer">Uni Oldenburg · OpenAthens-Regeln <span>↗</span></a></li>
+              <li><a href="https://uol.de/bis/lernen-und-arbeiten/arbeiten-im-bis/arbeitsplaetze" target="_blank" rel="noopener noreferrer">Uni Oldenburg · PC-Nutzung für Externe <span>↗</span></a></li>
+              <li><a href="https://www.lb-oldenburg.de/" target="_blank" rel="noopener noreferrer">Landesbibliothek Oldenburg <span>↗</span></a></li>
+              <li><a href="https://www.lb-oldenburg.de/digitale-bibliothek/elektronische-medien/e-books" target="_blank" rel="noopener noreferrer">LBO · E-Books im Heimzugriff <span>↗</span></a></li>
+              <li><a href="https://www.lb-oldenburg.de/digitale-bibliothek" target="_blank" rel="noopener noreferrer">LBO · E-Journals, Datenbanken, Digitales <span>↗</span></a></li>
+              <li><a href="https://www.lb-oldenburg.de/benutzung-service/fernleihe" target="_blank" rel="noopener noreferrer">LBO · Fernleihe und Kopiebestellung <span>↗</span></a></li>
+              <li><a href="https://digital.lb-oldenburg.de/" target="_blank" rel="noopener noreferrer">Landesbibliothek · frei zugängliche Digitalisate <span>↗</span></a></li>
+              <li><a href="https://uol.de/bis/anmelden-ausleihen-und-bestellen/fernleihe" target="_blank" rel="noopener noreferrer">Oldenburg · Fernleihe &amp; digitale Aufsatzkopien <span>↗</span></a></li>
+            </ul>
+            <div class="notice"><strong>Zwei echte digitale Fernzugänge:</strong> Als HWR-Studierender nutzt du über EZProxy zahlreiche externe Datenbanken und Verlagsinhalte; mit deinem <strong>bei der Landesbibliothek Oldenburg ausgestellten ORBIS-Ausweis</strong> kannst du auch deren lizenzierte E-Books von zu Hause öffnen. Das ist kein automatischer Fernzugriff auf die <strong>eigenen Uni-Oldenburg-Lizenzen</strong> (OpenAthens). Für jeden Titel wird die konkrete Berechtigung geprüft. Keine Passwörter in Prompts und kein unzulässiges automatisiertes Auslesen.</div>
+          </div>
+        </section>
+      </aside>
+    </div>
+    <section class="card readme" id="readme" aria-labelledby="readme-title">
+      <div class="streak"></div>
+      <div class="cardhead"><div><h2 id="readme-title">README · ChatGPT-Recherche und optionale Agenten</h2><p>Ohne Zusatz-App starten; bei Bedarf ChatGPT Work, TinyFish oder Scite ergänzen. Mit HWR Berlin und ORBISplus.</p></div><span class="step">03 · Anleitung</span></div>
+      <div class="inner">
+        <section id="setup" aria-labelledby="setup-title">
+          <div class="workflow">
+            <h3 id="setup-title">Standardweg: Mit ChatGPT recherchieren – ohne TinyFish und Scite</h3>
+            <p><strong>Keine zusätzliche App-Installation nötig.</strong> Öffne ChatGPT in deinem eigenen Konto, formuliere den Auftrag hier im HTML, kopiere den Prompt und sende ihn an ChatGPT. ChatGPT recherchiert mit den in dieser Sitzung verfügbaren öffentlichen Quellen, prüft Fundstellen und erstellt eine Literaturliste. Für einzelne geschützte Volltexte kannst du dich separat selbst bei der HWR bzw. Landesbibliothek Oldenburg anmelden und zulässig erhaltene Dokumente zur Auswertung bereitstellen.</p>
+            <p><strong>Agentischer Ausbau ohne Drittanbieter:</strong> Wenn ChatGPT Work in deinem Tarif und deiner Oberfläche verfügbar ist, kannst du dort denselben Prompt für unterstützte Browseraufgaben starten. Ein Bibliothekslogin funktioniert nicht automatisch und muss zulässig und technisch möglich sein. <strong>TinyFish und Scite bleiben ausdrücklich optional</strong>; für die normale Recherche musst du sie weder installieren noch bezahlen.</p>
+          </div>
+          <div class="readme-grid" style="margin-top:16px">
+            <div class="readmepanel">
+              <h3>1 · ChatGPT starten (Pflichtschritt)</h3>
+              <ol>
+                <li><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a> im eigenen Konto öffnen. Die erreichbaren Recherche- und Work-Funktionen hängen vom Tarif ab; ChatGPT Plus ist keine Bibliothekslizenz.</li>
+                <li>Hier einen Auftrag eingeben, den Prompt generieren und in ChatGPT einfügen. <strong>Häkchen für TinyFish und Scite bleiben leer.</strong> Für öffentlich erreichbare Literatur, Metadaten, DOI-Prüfung und Quellenvergleich reicht dieser Startweg aus.</li>
+                <li>Wenn du eine tatsächliche Browsernavigation oder Login-Unterstützung brauchst, prüfe, ob <strong>ChatGPT Work</strong> bei dir auswählbar ist. Ansonsten liefere Trefferlisten und Suchlinks; melde dich selbst im Bibliotheksportal an. Keine Passwörter an ChatGPT senden.</li>
+              </ol>
+              <p><strong>Merke:</strong> Recherche in ChatGPT ist nicht automatisch eine vollautomatische Anmeldung in geschützten Bibliothekskonten. Die separate App-Verwaltung brauchst du nur für die beiden optionalen Erweiterungen.</p>
+            </div>
+            <div class="readmepanel">
+              <h3>2 · Optional: TinyFish verbinden</h3>
+              <ol>
+                <li>Im Plugin-Verzeichnis nach <strong>TinyFish</strong> suchen oder <a href="https://openai.com/business/plugins/tinyfish/" target="_blank" rel="noopener noreferrer">TinyFish bei OpenAI</a> öffnen und <strong>Plugin installieren</strong> wählen, sofern angeboten.</li>
+                <li>Erforderliche App-Verbindung und Freigaben abschließen. Ob ein eigener TinyFish-Account, Guthaben oder eine kostenpflichtige Nutzung erforderlich ist, in den aktuellen Konditionen prüfen.</li>
+                <li>In ChatGPT einen <strong>harmlosen Test</strong> starten: „Nutze TinyFish, um die öffentliche Startseite von ORBISplus zu öffnen und das Suchfeld zu finden. Keine Anmeldung.“</li>
+                <li>Für geschützte HWR-/LBO-Seiten ausschließlich die vom Dienst vorgesehene Anmeldung oder sichere Browserprofile verwenden. <strong>Passwort und MFA niemals im Chat oder hier im HTML eingeben.</strong> Zugriff auf Lizenzinhalte nur, wenn erlaubt.</li>
+              </ol>
+              <p>Browser-Agent bedeutet <strong>nicht</strong>, dass jede Bibliothek automatisierte Zugriffe auf lizenzierte Inhalte erlaubt.</p>
+            </div>
+            <div class="readmepanel">
+              <h3>3 · Optional: Scite verbinden</h3>
+              <ol>
+                <li><a href="https://openai.com/business/plugins/scite/" target="_blank" rel="noopener noreferrer">Scite-Plugin</a> öffnen oder im ChatGPT-Plugin-Verzeichnis <strong>Scite</strong> suchen.</li>
+                <li>Plugin installieren, bei Bedarf mit dem <strong>eigenen Scite-Konto</strong> verbinden und die Zugriffsfreigaben bestätigen. Alternativ: <a href="https://scite.ai/mcp" target="_blank" rel="noopener noreferrer">Scite MCP-Einrichtung</a>.</li>
+                <li><strong>Kostenhinweis (Stand November 2026):</strong> Scite-MCP erfordert nach Anbieterangaben seit Oktober 2026 einen bezahlten Tarif oder einen aktiven Probezeitraum. ChatGPT Plus ersetzt diese Scite-Berechtigung nicht.</li>
+                <li>Test im Chat: „Nutze Scite: Finde zwei wissenschaftliche Studien zu Jugendgewaltprävention, zeige DOI und die verfügbaren unterstützenden, erwähnenden und widersprechenden Zitierungen.“</li>
+              </ol>
+              <p><strong>Scite ist kein HWR-/ORBIS-Login.</strong> Wissenschaftliche Metadaten und Zitierkontexte sind von einer Volltextlizenz zu unterscheiden.</p>
+            </div>
+            <div class="readmepanel">
+              <h3>4 · HWR und Landesbibliothek anmelden</h3>
+              <ol>
+                <li><strong>HWR:</strong> In <a href="https://www.hwr-berlin.de/hwr-berlin/serviceeinrichtungen/bibliotheken/literaturrecherche/" target="_blank" rel="noopener noreferrer">HoWeR</a> suchen und lizenzierte Treffer über den offiziellen HWR-Zugangsweg / EZProxy öffnen. Anmelden mit eigener gültiger HWR-Berechtigung.</li>
+                <li><strong>Landesbibliothek Oldenburg:</strong> Über <a href="https://plus.orbis-oldenburg.de/" target="_blank" rel="noopener noreferrer">ORBISplus</a> recherchieren; für E-Medien der LBO ihren <a href="https://www.lb-oldenburg.de/digitale-bibliothek/elektronische-medien/e-books" target="_blank" rel="noopener noreferrer">E-Book-Einstieg</a> öffnen und den offiziellen Login mit eigenen ORBIS-Daten nutzen.</li>
+                <li>Falls Browser-Agent und Bibliothekslogin technisch oder rechtlich nicht zusammen funktionieren: Trefferliste im Agenten erstellen; ausgewählte Einzeltexte im eigenen Bibliotheksbrowser öffnen und bei erlaubter Nutzung als Datei bereitstellen.</li>
+              </ol>
+              <p><strong>Bei weitergegebenen HTML-Dateien:</strong> HWR- und LBO-Berechtigungen sind persönliche Zugangsbeispiele, <em>nicht</em> automatisch Rechte aller Nutzer.</p>
+            </div>
+          </div>
+          <div class="readmepanel" style="margin-top:16px">
+            <h3>5 · Nur wenn gewünscht: Erweiterungen aktivieren und prüfen</h3>
+            <p>Im <strong>Standardbetrieb</strong> bleiben TinyFish und Scite abgewählt. Nur wer eine Erweiterung freiwillig eingerichtet hat, kreuzt den <strong>tatsächlich verbundenen</strong> Dienst an. Im Chat lassen sich verfügbare Plugins je nach Oberfläche direkt auswählen oder gezielt anfordern. Eine Auswahl hier im HTML stellt noch keine Verbindung her.</p>
+            <p><strong>Woran erkenne ich den Erfolg?</strong> Der ausgewählte Dienst ist in den installierten Plugins sichtbar und kann einen ausdrücklich genannten Testauftrag bearbeiten. Wenn eine App nicht reagiert: <strong>Einstellungen → Plugins</strong> öffnen, Konto/Verbindung kontrollieren, gegebenenfalls erneut verbinden. Bei „nicht verfügbar“ Tarif, Region und Admin-Vorgaben prüfen. Ohne eine dieser Apps funktioniert die normale ChatGPT-Recherche unverändert.</p>
+            <p><strong>Datenschutz:</strong> Drittanbieter erhalten gegebenenfalls Inhalte des Rechercheauftrags und Daten, auf die du ihnen Zugriff gibst. Prüfe Berechtigungen sowie die jeweilige Datenverarbeitung; keine Geheimnisse, Ermittlungsakten oder privaten Daten Dritter ohne zulässige Grundlage übermitteln.</p>
+            <p><a href="https://help.openai.com/de-de/articles/20001494-connecting-and-managing-app-accounts-in-chatgpt" target="_blank" rel="noopener noreferrer">OpenAI: Verbindungen prüfen und entfernen ↗</a> · <a href="https://scite.ai/pricing" target="_blank" rel="noopener noreferrer">Scite-Tarife ↗</a> · <a href="https://www.tinyfish.ai/" target="_blank" rel="noopener noreferrer">TinyFish-Anbieter ↗</a></p>
+          </div>
+        </section>
+        <div class="workflow" style="margin-top:22px">
+          <h3>Grundprinzip: Drei getrennte Arbeitsräume</h3>
+          <ol>
+            <li><strong>Dieses HTML</strong> formuliert einen wissenschaftlichen Rechercheauftrag. Es sucht nicht selbst, loggt sich nirgends ein und speichert keine Zugangsdaten.</li>
+            <li><strong>Dieser Chat</strong> bearbeitet den Prompt mit öffentlich erreichbaren Quellen und kann Fundstellen, Suchstrings und Bibliotheksnachweise zusammentragen. Ein Chat allein erhält dadurch keinen automatischen Zugang zu deinem Bibliothekskonto.</li>
+            <li><strong>Work oder ein verbundener Browser-Agent</strong> kann – wenn die Funktion auf deinem Konto verfügbar ist – Webseiten navigieren und dich bei deinem eigenen Login begleiten. Ob ein konkreter Bibliothekszugang im Agentenbrowser nutzbar ist, muss jeweils ausprobiert und die Nutzung muss erlaubt sein.</li>
+          </ol>
+        </div>
+        <h3 style="margin-top:22px">Schnellstart in sechs Schritten</h3>
+        <ol>
+          <li>Trage <strong>Forschungsfrage</strong>, Untersuchungsgrenzen, Methode, Tiefe und Quellen in das Formular ein.</li>
+          <li>Lasse <strong>HWR Berlin</strong> und <strong>ORBISplus</strong> aktiviert. Dein LBO-Ausweis ist bereits vorausgewählt. So prüft der Prompt beide Fernzugriffe getrennt.</li>
+          <li>Lasse den <strong>Standardmodus „ChatGPT“</strong> ausgewählt. Falls du Work verwenden möchtest und es verfügbar ist, wechsle zu „ChatGPT Work“. TinyFish und Scite benötigst du für keinen dieser beiden Wege.</li>
+          <li>Klicke auf <strong>Rechercheprompt erzeugen</strong>, dann auf <strong>Prompt kopieren</strong>. Füge ihn hier in die Unterhaltung ein; für unterstützte Browserarbeit kannst du stattdessen <strong>ChatGPT Work</strong> nutzen. Die HTML-Datei kann Work nicht selbstständig aktivieren.</li>
+          <li>Wenn der Agent beim Bibliothekslogin stoppt, <strong>übernimm du selbst</strong> Benutzerkennung, Kennwort und gegebenenfalls MFA ausschließlich auf der offiziellen Loginseite. Gib Zugangsdaten niemals in den Prompt oder Chat ein.</li>
+          <li>Prüfe das Ergebnis: Welche Treffer wurden nur im Katalog gefunden, welche Abstracts gelesen und welche Volltexte tatsächlich ausgewertet? Erforderliche PDFs kannst du bei bestehender Nutzungserlaubnis einzeln bereitstellen.</li>
+        </ol>
+        <div class="readme-grid">
+          <div class="readmepanel">
+            <h3>Bibliothek 1 · HWR Berlin</h3>
+            <p><strong>Deine Immatrikulation an der HWR</strong> ermöglicht mehr als die Nutzung von HWR-Veröffentlichungen: Die HWR lizenziert Inhalte <strong>externer Verlage und Datenbanken</strong>, die für HWR-Angehörige vielfach auch von zu Hause erreichbar sind. HoWeR ist der Einstieg in ihren Bestand; die HWR-Datenbankliste/DBIS hilft bei fachübergreifenden Volltexten.</p>
+            <ol>
+              <li>In <a href="https://www.hwr-berlin.de/hwr-berlin/serviceeinrichtungen/bibliotheken/literaturrecherche/" target="_blank" rel="noopener noreferrer">HWR Literaturrecherche</a> HoWeR aufrufen.</li>
+              <li>Schlagwörter deutsch/englisch suchen; „Erweiterte Suche“ mit AND/OR, Wortgruppen in Anführungszeichen und Trunkierung verwenden.</li>
+              <li>Literaturtreffer samt DOI, Titel, Jahr und stabiler URL sammeln. Bei Bedarf die <a href="https://www.hwr-berlin.de/hwr-berlin/serviceeinrichtungen/bibliotheken/literaturrecherche/online-datenbank/" target="_blank" rel="noopener noreferrer">HWR-Datenbankliste</a> prüfen.</li>
+              <li>Für lizenzierte Treffer den offiziellen <strong>EZProxy-/Bibliothekszugang</strong> mit HWR-Bibliothekskennung nutzen. Beispielsweise <strong>APA PsycInfo, WISO, Springer Nature Link, Inlibra/Nomos, Juris, Beck-Online</strong>. Der Lizenzumfang ist immer paket- und titelabhängig.</li>
+              <li><strong>Beck-Online</strong> verlangt zusätzlich zur EZProxy-Anmeldung eine eigene Registrierung mit HWR-E-Mail-Adresse; andere Dienste haben abweichende Regeln, z. B. Shibboleth für Statista.</li>
+              <li>Wird ein Titel in <strong>ORBISplus</strong> gefunden, ist er möglicherweise über eine <strong>HWR-Lizenz</strong> dennoch von zu Hause erreichbar. DOI/Titel in HoWeR, DBIS und HWR-Verlagsangeboten erneut prüfen, bevor ein Volltext als unzugänglich gilt.</li>
+              <li>Agent: nur die konkret zulässigen, einzeln geöffneten Treffer prüfen; keine Passwortweitergabe, keine Lizenzumgehung, keine Massendownloads.</li>
+            </ol>
+            <p><strong>Falls Anmeldung im Agentenbrowser scheitert:</strong> Titel/DOI im Prompt dokumentieren. Du öffnest den Treffer über HoWeR bzw. einen lizenzierten Anbieter selbst und stellst bei zulässiger persönlicher Nutzung den Einzeltext oder benötigte Fundstellen bereit. Nicht jede HWR-Lizenz erlaubt automatisierten Agentenzugriff.</p>
+          </div>
+          <div class="readmepanel">
+            <h3>Bibliothek 2 · ORBISplus Oldenburg</h3>
+            <p>Dein <strong>ORBIS-Ausweis stammt von der Landesbibliothek Oldenburg (LBO)</strong>. Damit kannst du nach deren eigener Anleitung auch von zu Hause auf <strong>die von der LBO lizenzierten E-Books</strong> zugreifen. <a href="https://plus.orbis-oldenburg.de/" target="_blank" rel="noopener noreferrer">ORBISplus</a> durchsucht daneben die Bestände der Universität Oldenburg und der Jade Hochschule; deren elektronische Lizenzen sind getrennt.</p>
+            <ol>
+              <li>In ORBISplus nach Titel/Schlagwort/Autor suchen und Bibliothek, Medium, Signatur und Online-Zugriff in der Trefferansicht notieren.</li>
+              <li>Für <strong>Printtitel</strong> Besitzbibliothek, Verfügbarkeit, Ausleih- und ggf. Fernleihmöglichkeit prüfen; eine Bestellaktion erst nach deiner Freigabe.</li>
+              <li><strong>Universitätsbibliothek:</strong> lizenzierte elektronische Volltexte laufen seit 29.09.2026 über <a href="https://uol.de/bis/literatur-suchen/zugriff-auf-volltexte-ueber-openathens" target="_blank" rel="noopener noreferrer">OpenAthens</a> für zugriffsberechtigte Uni-Angehörige. Ein allgemeiner Bibliotheksausweis begründet keinen Fernzugriff.</li>
+              <li><strong>Externe Nutzer:</strong> Die Uni Oldenburg bietet vor Ort nach Registrierung spezielle PCs mit Zugang zu lizenzierten Ressourcen; <a href="https://uol.de/bis/lernen-und-arbeiten/arbeiten-im-bis/arbeitsplaetze" target="_blank" rel="noopener noreferrer">Nutzungsbedingungen ansehen</a>.</li>
+              <li><strong>Landesbibliothek:</strong> Öffne <a href="https://www.lb-oldenburg.de/digitale-bibliothek/elektronische-medien/e-books" target="_blank" rel="noopener noreferrer">LBO E-Books</a> oder den LBO-Treffer in ORBISplus. Bei einem lizenzierten E-Book melde dich mit deinen <strong>ORBIS-Nutzerdaten</strong> am offiziellen LBO-Proxy an. Dort gibt es je nach Paket Titel unter anderem von Beck, Duncker &amp; Humblot, Kohlhammer, Mohr Siebeck, Nomos und UTB.</li>
+              <li><strong>Weitere LBO-Digitalangebote:</strong> Elektronische Zeitschriften, DBIS-Datenbanken und digitale Zeitungsausgaben findest du über die <a href="https://www.lb-oldenburg.de/digitale-bibliothek" target="_blank" rel="noopener noreferrer">Digitale Bibliothek</a>. Pro Angebot prüfen, ob die LBO eine Heimlizenz besitzt.</li>
+              <li><strong>Jade Hochschule:</strong> Katalogtreffer prüfen; ein LBO-Ausweis allein schaltet ihre externen Lizenzen nicht automatisch frei.</li>
+              <li><strong>Fernleihe mit deinem LBO-Ausweis:</strong> Die <a href="https://www.lb-oldenburg.de/benutzung-service/fernleihe" target="_blank" rel="noopener noreferrer">Landesbibliothek</a> bietet Leih- und Kopiebestellungen über Fernleihcoupons an (aktuell 1,50 € je Auftrag, ggf. Zusatzkosten). Ob Aufsatzkopien digital zugestellt werden, ist <strong>für die LBO gesondert zu klären</strong>; eine digitale Bereitstellung der Universitätsbibliothek ist nicht automatisch auf die LBO übertragbar. Gesamte E-Books sind nicht über die reguläre Fernleihe ausleihbar.</li>
+              <li><strong>Open Access:</strong> Die <a href="https://digital.lb-oldenburg.de/" target="_blank" rel="noopener noreferrer">Digitalen Sammlungen der Landesbibliothek</a> stehen unabhängig von einer Universitätskennung zur Verfügung, soweit als frei zugänglich markiert.</li>
+            </ol>
+            <p><strong>Falls nur ein Nachweis vorliegt:</strong> Als „in ORBISplus gefunden, Volltext nicht geprüft“ kennzeichnen und mögliche Ausleihe, Standort, Fernleihe oder Open-Access-Fassung angeben.</p>
+          </div>
+        </div>
+        <h3 style="margin-top:22px">Deine Zugriffs-Matrix: HWR + LBO + ORBISplus</h3>
+        <p><strong>Zwei eigenständige Heimzugänge:</strong> die HWR-Hochschullizenzen über EZProxy bzw. anbieterspezifische Hochschulauthentifizierung und die E-Medien der Landesbibliothek Oldenburg über den <strong>ORBIS-Ausweis der LBO</strong>. Das gemeinsame Suchportal ORBISplus ist kein einheitlicher Lizenzpass.</p>
+        <div class="scroller"><table class="access-table">
+          <thead><tr><th>Fundort / Ressource</th><th>Dein typischer Zugang von zu Hause</th><th>Richtiger nächster Schritt</th></tr></thead>
+          <tbody>
+            <tr><td>HWR lizenzierte E-Books / Artikel</td><td>Ja, <strong>soweit Bestandteil der HWR-Lizenz</strong></td><td>HoWeR / HWR-Datenbankliste → EZProxy; ggf. Zusatzregistrierung</td></tr>
+            <tr><td>LBO lizenzierte E-Books</td><td><strong>Ja, mit ORBIS-Nutzerdaten</strong>, soweit lizenziert</td><td><a href="https://www.lb-oldenburg.de/digitale-bibliothek/elektronische-medien/e-books" target="_blank" rel="noopener noreferrer">LBO E-Books</a> → Anbieterlink → offizieller Login</td></tr>
+            <tr><td>LBO elektronische Zeitschriften und Datenbanken</td><td>Je nach LBO-Angebot / Lizenz</td><td><a href="https://www.lb-oldenburg.de/digitale-bibliothek" target="_blank" rel="noopener noreferrer">Digitale Bibliothek</a> → EZB/DBIS → Zugriffsstatus prüfen</td></tr>
+            <tr><td>ORBISplus Katalognachweise</td><td>Ja, Suchportal öffentlich</td><td>Fundbibliothek und DOI notieren; dieselbe Publikation auch bei HWR/LBO prüfen</td></tr>
+            <tr><td>Universität Oldenburg lizenzierte Volltexte</td><td>Nicht automatisch mit HWR-Studium oder LBO-Ausweis</td><td>Eigenes Uni-Login/OpenAthens nötig; sonst ggf. spezielle Bibliotheks-PCs vor Ort</td></tr>
+            <tr><td>Open Access und freie LBO-Digitalisate</td><td>Ja, ohne besondere Lizenz</td><td><a href="https://digital.lb-oldenburg.de/" target="_blank" rel="noopener noreferrer">Digitale Sammlungen</a> / DOI / Repositorien</td></tr>
+            <tr><td>Bei beiden Fernzugängen fehlende Titel</td><td>Alternative Beschaffung</td><td><a href="https://www.lb-oldenburg.de/benutzung-service/fernleihe" target="_blank" rel="noopener noreferrer">LBO-Fernleihe</a>, Kopiebestellung, Printausleihe oder Einzelzugriff vor Ort</td></tr>
+          </tbody>
+        </table></div>
+        <div class="readmepanel" style="margin-top:16px">
+          <h3>Beispiel für die agentische Zwei-Lizenzen-Suche</h3>
+          <ol>
+            <li>Agent findet eine Studie in ORBISplus oder im FID Kriminologie; erfasse <strong>Titel, DOI, Jahr und Fundbibliothek</strong>.</li>
+            <li>Prüfe zuerst, ob ein <strong>Open-Access-Volltext</strong> vorliegt.</li>
+            <li>Prüfe dieselbe DOI über <strong>HWR HoWeR / DBIS und die relevanten lizenzierten Plattformen</strong>. Wenn nötig, lässt du dich bei HWR EZProxy selbst anmelden.</li>
+            <li>Prüfe die DOI danach über <strong>LBO E-Books / E-Zeitschriften / DBIS</strong> mit deinem ORBIS-Ausweis. Auch hier erfolgt die Anmeldung nur auf der offiziellen Bibliotheksseite.</li>
+            <li>Wenn der Text trotz dieser Wege nicht zugänglich ist, registriere ihn als <strong>Volltextzugriff offen</strong> und prüfe LBO-Fernleihe, rechtmäßige Einzelbeschaffung oder Vor-Ort-Zugriff.</li>
+          </ol>
+          <p><strong>Wichtig:</strong> Ein Agentenbrowser hat nicht automatisch dieselben Login-Sitzungen wie dein normaler Browser. Automatisches Scraping lizenzierter Datenbanken oder Massendownloads sind nicht vorgesehen. Nur tatsächlich eingesehene Volltexte dürfen als solche bewertet werden.</p>
+        </div>
+        <h3 style="margin-top:22px">Was der Agent tun darf – und was nicht</h3>
+        <div class="scroller"><table class="access-table">
+          <thead><tr><th>Schritt</th><th>In diesem HTML</th><th>Hier im Chat</th><th>Work / Browser-Agent</th></tr></thead>
+          <tbody>
+            <tr><td>Forschungsfrage aufbereiten</td><td>Ja</td><td>Ja</td><td>Ja</td></tr>
+            <tr><td>Öffentliche Literatur suchen</td><td>Nein</td><td>Ja, mit Recherchezugriff</td><td>Ja, soweit technisch möglich</td></tr>
+            <tr><td>HoWeR/ORBISplus navigieren</td><td>Nur per Link</td><td>Öffentlich zugängliche Seiten</td><td>Möglich, nach Prüfung im Einzelfall</td></tr>
+            <tr><td>Login / 2FA ausführen</td><td>Nein</td><td>Nein</td><td>Du meldest dich selbst im Browser an</td></tr>
+            <tr><td>Lizenzierte Volltexte lesen</td><td>Nein</td><td>Nur mit bereitgestelltem/erreichbarem Text</td><td>Nur bei tatsächlicher Autorisierung und Erreichbarkeit</td></tr>
+            <tr><td>Unbegrenztes Scraping / Massen-PDF-Download</td><td>Nein</td><td>Nein</td><td>Nein</td></tr>
+          </tbody>
+        </table></div>
+        <h3 style="margin-top:22px">Wissenschaftliche Qualitätsregeln für den Studiengang</h3>
+        <p>Bevorzuge Primärstudien, systematische Reviews und belastbare Metaanalysen. Erfasse Theorie, Datengrundlage, Stichprobe, Untersuchungseinheit, Methode, Zeitraum, Vergleichsgruppe, Effektgröße und Limitationen. Bei Präventionswirkungen ist zwischen <strong>Kausalnachweis</strong> und bloßer Korrelation zu unterscheiden. Kriminalstatistik beschreibt primär das <strong>Hellfeld</strong>; Dunkelfeld, Anzeigeverhalten und Definitionsänderungen müssen gesondert geprüft werden. Juristische Quellen, polizeiliche Lagebilder und Medienmeldungen sind keine gleichwertigen Ersatzbelege für empirische Wirkungsnachweise.</p>
+        <p><strong>Verbindliche Nachweiskategorien:</strong> [Volltext geprüft], [Abstract geprüft], [Metadaten/Katalog geprüft], [Volltextzugriff offen]. Zusätzlich den tatsächlichen Bezugsweg dokumentieren: Open Access, HWR-Lizenz, LBO-Lizenz, vor Ort oder Fernleihe. Es darf niemals ein gelesener Volltext behauptet werden, wenn nur ein Katalogeintrag oder Abstract vorlag. Seitenzahlen und Zitate nur aus tatsächlich eingesehenen Dokumenten übernehmen.</p>
+        <details><summary>Brauche ich zwingend ChatGPT Plus und beide Apps?</summary>
+          <p>Nein. ChatGPT bildet den Standardweg, und die HTML-Datei funktioniert auch offline. Weder TinyFish noch Scite sind erforderlich. Welche Funktionen dir ChatGPT ohne oder mit Plus bietet, hängt von Tarif, Region und Produktzugang ab. Browsernavigation in geschützten Portalen erfordert eine tatsächlich verfügbare, zulässige Browserfunktion, beispielsweise ChatGPT Work. Scite ergänzt Zitationskontexte, ersetzt aber keine Bibliothekslizenz.</p>
+        </details>
+        <details><summary>Ist die Verbindung von TinyFish automatisch eine Berechtigung zum Download von HWR-E-Books?</summary>
+          <p>Nein. Eine erfolgreiche Anmeldung ist nur der technische Zugang. Nutzungsbedingungen der HWR, der LBO und der jeweiligen Verlage gehen vor. Keine automatisierten Serien-Downloads, kein Umgehen von Nutzungsbeschränkungen. Im Zweifel mit Katalogdaten und Abstracts arbeiten und einzelne rechtmäßig verfügbare Volltexte selbst öffnen.</p>
+        </details>
+        <details><summary>Woran erkenne ich einen guten Rechercheauftrag?</summary>
+          <p><strong>Zu offen:</strong> „Finde alles zur Jugendkriminalität.“ <strong>Besser:</strong> „Welche evaluierten Maßnahmen kommunaler Jugendgewaltprävention in Deutschland und Westeuropa haben seit 2015 messbare Effekte auf Gewaltdelikte, Rückfälligkeit oder Viktimisierung? Vergleiche Evaluationsdesigns, Wirkungsmaße, Zielgruppen und Übertragbarkeit auf deutsche Kommunen.“</p>
+        </details>
+        <details><summary>Was mache ich, wenn die Agentensitzung keinen Bibliothekslogin ermöglicht?</summary>
+          <p>Starte die öffentliche Recherche trotzdem. Lass dir eine priorisierte Liste der fehlenden Volltexte mit DOI, Titel, stabilem Link und eindeutiger Bibliothek ausgeben. Öffne diese Titel im eigenen Bibliotheksbrowser und stelle geeignete Einzeldateien bereit, soweit das Bibliotheks- und Verlagsrecht es erlaubt. Danach kann die eigentliche Volltextbewertung fortgesetzt werden.</p>
+        </details>
+        <details><summary>Welche Angaben darf ich nicht in den Prompt übernehmen?</summary>
+          <p>Keine Passwörter, Einmalcodes, Session-Cookies, Ausweisnummern oder persönlichen Zugangstokens. Keine personenbezogenen Ermittlungsdaten oder vertraulichen Fallakten ohne dafür eingerichteten und berechtigten Arbeitskontext. Das Promptstudio enthält bewusst keine Kontoverwaltung.</p>
+        </details>
+        <p class="micro"><strong>Quellenstand der Anleitung:</strong> 22. November 2026. Offizielle Informationen: <a href="https://www.lb-oldenburg.de/digitale-bibliothek/elektronische-medien/e-books" target="_blank" rel="noopener noreferrer">LBO Heimzugriff/E-Books</a> · <a href="https://www.lb-oldenburg.de/benutzung-service/anmeldung" target="_blank" rel="noopener noreferrer">LBO Ausweisrechte</a> · <a href="https://www.hwr-berlin.de/hwr-berlin/serviceeinrichtungen/bibliotheken/literaturrecherche/online-datenbank/" target="_blank" rel="noopener noreferrer">HWR Datenbanken</a> · <a href="https://www.hwr-berlin.de/hwr-berlin/serviceeinrichtungen/bibliotheken/literaturrecherche/" target="_blank" rel="noopener noreferrer">HWR Literaturrecherche</a> · <a href="https://www.hwr-berlin.de/studium/studiengang/detail/165-kriminologie-und-kriminalpraevention" target="_blank" rel="noopener noreferrer">HWR Studiengang</a> · <a href="https://uol.de/bis" target="_blank" rel="noopener noreferrer">Uni Oldenburg/BIS</a> · <a href="https://uol.de/bis/literatur-suchen/zugriff-auf-volltexte-ueber-openathens" target="_blank" rel="noopener noreferrer">OpenAthens</a> · <a href="https://uol.de/bis/lernen-und-arbeiten/arbeiten-im-bis/arbeitsplaetze" target="_blank" rel="noopener noreferrer">Externe Arbeitsplätze</a> · <a href="https://help.openai.com/en/articles/20001256-plugins-in-chatgpt" target="_blank" rel="noopener noreferrer">OpenAI Plugins</a> · <a href="https://openai.com/business/plugins/tinyfish/" target="_blank" rel="noopener noreferrer">TinyFish</a> · <a href="https://scite.ai/blog/august-2026-release-notes" target="_blank" rel="noopener noreferrer">Scite-Tarifhinweis</a>.</p>
+      </div>
+    </section>
+    <footer>Eigenständiges Offline-Werkzeug · Keine externen Skripte · Keine automatische Übertragung oder Anmeldung · HWR-Fernzugang &amp; Landesbibliothek Oldenburg · Stand: 22. November 2026</footer>
+  </main>
+  <script>
+    'use strict';
+    const form = document.getElementById('researchForm');
+    const promptArea = document.getElementById('prompt');
+    const statusEl = document.getElementById('status');
+    const copyBtn = document.getElementById('copy');
+    const dlBtn = document.getElementById('download');
+    const inputQuestion = document.getElementById('question');
+
+    function field(name) { return form.elements.namedItem(name).value.trim(); }
+    function listValues(name) { return Array.from(form.querySelectorAll('input[name="' + name + '"]:checked')).map(el => el.value); }
+    function setStatus(message, kind = '') { statusEl.textContent = message; statusEl.className = 'status ' + kind; }
+    function generatePrompt() {
+      const title = field('project') || 'Unbenannter kriminologischer Forschungsauftrag';
+      const question = field('question');
+      if (!question) { inputQuestion.focus(); setStatus('Bitte zuerst eine Forschungsfrage eingeben.', 'error'); return false; }
+      const sub = field('subquestions');
+      const context = field('context');
+      const sources = listValues('sources');
+      const libraries = listValues('libraries');
+      const connectedTools = listValues('tools');
+      const mode = field('mode');
+      const orbisStatus = field('orbisStatus');
+      const date = new Intl.DateTimeFormat('de-DE', {year:'numeric',month:'long',day:'numeric'}).format(new Date());
+      const libInstructions = [];
+      if (libraries.includes('hwr')) libInstructions.push(
+        'HWR Berlin / HoWeR:',
+        '- Nutze, soweit tatsächlich zugänglich, das Rechercheportal HoWeR (https://www.hwr-berlin.de/hwr-berlin/serviceeinrichtungen/bibliotheken/literaturrecherche/) und die HWR-Datenbankliste (https://www.hwr-berlin.de/hwr-berlin/serviceeinrichtungen/bibliotheken/literaturrecherche/online-datenbank/).',
+        '- Die HWR-Immatrikulation berechtigt, soweit einzelne Lizenzpakete reichen, zum Heimzugriff auf externe wissenschaftliche Inhalte. Prüfe insbesondere APA PsycInfo, WISO, Springer Nature Link, Inlibra/Nomos, Beck-Online und Juris über die offizielle HWR-Datenbankliste.',
+        '- HWR Volltexte über offiziellen EZProxy/Bibliothekskennung des Nutzers, ggf. Zusatzregistrierung mit HWR-Mailadresse für Beck-Online; besondere Authentifizierung bei einzelnen Diensten beachten. Kein automatischer Zugriff auf Lizenzen anderer Hochschulen.',
+        '- Finde bei ORBISplus oder anderswo recherchierte Titel über DOI oder exakten Titel zusätzlich in HWR HoWeR / HWR-Datenbanken, bevor du den Text als nicht erreichbar einstufst.'
+      );
+      if (libraries.includes('orbis')) libInstructions.push(
+        'Oldenburg / ORBISplus:',
+        '- Durchsuche ORBISplus (https://plus.orbis-oldenburg.de/) als gemeinsamen Katalog von Universitätsbibliothek Oldenburg, Landesbibliothek Oldenburg und Jade-Hochschulbibliotheken. Notiere immer die konkrete besitzende Bibliothek, Medienart, Signatur/Standort und Verfügbarkeit, soweit angezeigt.',
+        '- Unterscheide Katalognachweis von tatsächlichem Zugriff: Bei elektronischen Ressourcen der Universität Oldenburg ist OpenAthens seit 29.09.2026 für zugriffsberechtigte Uni-Angehörige vorgesehen (https://uol.de/bis/literatur-suchen/zugriff-auf-volltexte-ueber-openathens). Ein ORBISplus-Ausweis alleine ist keine Fernzugriffserlaubnis.',
+        '- Der Nutzer hat seinen ORBIS-Ausweis von der Landesbibliothek Oldenburg (LBO). Ihre lizenzierten E-Books dürfen bei bestehender Freischaltung auch von zu Hause mit ORBIS-Nutzerdaten verwendet werden: https://www.lb-oldenburg.de/digitale-bibliothek/elektronische-medien/e-books. Weitere lizenzierte E-Zeitschriften/DBIS sind über https://www.lb-oldenburg.de/digitale-bibliothek recherchierbar, nach Lizenzumfang.',
+        '- Die LBO verfügt über eigene Verlagspakete, u.a. Beck, Duncker & Humblot, Kohlhammer, Mohr Siebeck, Nomos, UTB. Prüfe exakte Titel/DOI in der LBO-Lizenz zusätzlich zur HWR-Lizenz. Die Uni Oldenburg bietet Externen außerdem spezielle Bibliotheks-PCs vor Ort nach Registrierung.',
+        '- Die LBO bietet gebührenpflichtige Fernleihe und Kopiebestellungen mit Fernleihcoupon (https://www.lb-oldenburg.de/benutzung-service/fernleihe); elektronische Lieferart nicht pauschal behaupten. E-Books im Ganzen sind nicht per regulärer Fernleihe erhältlich.',
+        '- Frei zugängliche Digitalisate der Landesbibliothek: https://digital.lb-oldenburg.de/ . Bestellungen oder Ausleihen nur nach Nutzerfreigabe. Falls kein Volltext zugänglich ist: Signatur, Standort, Fernleihe oder legal verfügbares Open Access als nächsten Schritt angeben.'
+      );
+      const modeInstructions = {
+        public: 'Bearbeite die Recherche in diesem Chat über tatsächlich verfügbare öffentliche Recherchewerkzeuge. Kein automatischer Login in Bibliothekskonten; kennzeichne geschützte Volltexte als nicht geprüft.',
+        hybrid: 'STANDARDWEG: Recherchiere mit den in ChatGPT tatsächlich vorhandenen Web-/Recherchewerkzeugen. Beginne sofort öffentlich und werte Quellen aus. Zusätzliche Drittanbieter-Apps sind nicht erforderlich. Suche bibliografisch in öffentlich zugänglichen Bibliotheksportalen, soweit verfügbar; authentifizierter Browserzugriff nur mit zulässiger, tatsächlich verfügbarer Work-/Agentenfunktion und ausdrücklicher Nutzeranmeldung.',
+        agent: 'Versuche zunächst die in ChatGPT angebotene Work-Browserfunktion für erlaubte Portalsuche, soweit sie in dieser Sitzung verfügbar ist. TinyFish und Scite sind dafür keine Voraussetzung. Halte bei Login/MFA an, damit sich der Nutzer auf der offiziellen Oberfläche selbst anmeldet. Falls Work nicht verfügbar ist, recherchiere öffentlich weiter und liefere eine manuelle Suchliste statt Zugang vorzutäuschen.'
+      };
+      const lines = [
+        'WISSENSCHAFTLICHER RECHERCHEAUFTRAG | M.A. KRIMINOLOGIE UND KRIMINALPRÄVENTION (HWR BERLIN)',
+        'Arbeitstitel: ' + title,
+        'Erstellt: ' + date,
+        '',
+        'FORSCHUNGSFRAGE', question,
+        '',
+        'UNTERFRAGEN', sub || 'Leite wissenschaftlich trennscharfe Unterfragen ab.',
+        '',
+        'RECHERCHERAHMEN',
+        '- Studienkontext: Master Kriminologie und Kriminalprävention, HWR Berlin. Perspektiven: Kriminologie, Präventionswissenschaft, empirische Sozialforschung, Viktimologie, Strafrecht, Kriminalpolitik, soziale Arbeit, Polizeiwissenschaft, soweit relevant.',
+        '- Methode: ' + field('type'),
+        '- Recherchetiefe: ' + field('depth'),
+        '- Zeitraum: ' + field('period'),
+        '- Sprachen: ' + field('language'),
+        '- Ausgabe: ' + form.querySelector('input[name="output"]:checked').value,
+        '- Kontext / Ausschlüsse: ' + (context || 'Keine weiteren.'),
+        '- Bibliotheken: ' + (libraries.length ? libraries.map(x => x==='hwr' ? 'HWR Berlin/HoWeR' : 'ORBISplus Oldenburg').join('; ') : 'Keine konkret ausgewählt; öffentliche Fachquellen'),
+        ...(libraries.includes('orbis') ? ['- ORBIS-Ausweis / Freischaltung (Nutzerangabe, nicht verifiziert): ' + orbisStatus] : []),
+        '- Modus: ' + mode,
+        '- Zusatz-Apps (freiwillig; nicht technisch verifiziert): ' + (connectedTools.length ? connectedTools.join(', ') : 'Keine – ChatGPT-Standardrecherche'),
+        '',
+        'RECHERCHE ZUERST MIT CHATGPT; ZUSATZ-APPS NUR BEI VERFÜGBARKEIT UND AUSWAHL NUTZEN',
+        ...(connectedTools.includes('tinyfish') ? ['- TinyFish: Wenn es in dieser Sitzung tatsächlich verfügbar ist, nutze es für erlaubte Navigation im öffentlichen Bibliothekskatalog und ggf. autorisierte Einzelseiten. Frage nie nach Passwörtern oder MFA-Codes. Bei Nichtverfügbarkeit kein Browser-Login behaupten.'] : []),
+        ...(connectedTools.includes('scite') ? ['- Scite: Wenn es in dieser Sitzung tatsächlich verfügbar ist, nutze es zur Prüfung wissenschaftlicher Literatur und Zitierkontexte (supporting/contrasting/mentioning). Trenne diese Zitationsklassifikation von eigener methodischer Qualitätsbeurteilung und von tatsächlichem Volltextzugriff.'] : []),
+        ...(connectedTools.length ? [] : ['- Es wurden keine Zusatz-Apps ausgewählt. Das ist der vorgesehene Standard. Nutze ChatGPT und verfügbare öffentliche Recherchewerkzeuge; behaupte keinen TinyFish-, Scite- oder Bibliothekszugang.']),
+        '',
+        'TECHNISCHER ARBEITSMODUS', modeInstructions[mode],
+        '',
+        'BIBLIOTHEKSSPEZIFISCHE ARBEITSSCHRITTE',
+        ...(libInstructions.length ? libInstructions : ['Keine Bibliotheksportale ausgewählt. Suche in frei zugänglichen wissenschaftlichen Quellen.']),
+        '',
+        'ZUSÄTZLICHE QUELLENPRIORITÄTEN',
+        sources.length ? sources.map((v,i) => (i+1)+'. '+v).join('\n') : 'Peer-reviewte und wissenschaftliche Primärliteratur priorisieren.',
+        '',
+        'AUFTRAG AN DIE RECHERCHE',
+        '1. Beginne jetzt mit einer tatsächlichen Recherche (nicht nur mit einer Suchstrategie). Suche in Deutsch und Englisch, mit Synonymen, kontrollierten Schlagwörtern, AND/OR und exakten Phrasen; dokumentiere die durchsuchten Systeme und mindestens einige konkrete Suchstrings für HoWeR und ORBISplus, soweit ausgewählt.',
+        '1a. ZWEI-LIZENZEN-PRÜFUNG: Prüfe jede priorisierte Fundstelle per DOI/Titel zuerst auf Open Access, dann über die lizenzierten Ressourcen der HWR (EZProxy/DBIS/HoWeR) und danach über die Landesbibliothek Oldenburg (LBO-Lizenzen/ORBIS-Ausweis). Ein ORBISplus-Nachweis aus der Universitätsbibliothek Oldenburg bedeutet nicht, dass der Nutzer deren OpenAthens-Lizenz besitzt. Nutze die HWR-Lizenz auch für Literatur, die ursprünglich im ORBISplus-Katalog gefunden wurde.',
+        '2. Priorisiere für den Studiengang kriminologische Primärstudien, systematische Reviews und Metaanalysen sowie relevante Theorietexte. Prüfe bei Präventionsmaßnahmen Zielgruppe, Präventionsansatz, Implementationsbedingungen, Outcomes, Studiendesign, Kontroll- oder Vergleichsgruppe, Effektmaße und externe Validität.',
+        '3. Trenne Kausalbefunde von Korrelationen und reiner Programmbeschreibung. Prüfe Dunkelfeldprobleme, Hellfeld-/PKS-Beschränkungen, Selektion, unbeobachtete Variablen, Messfehler, Publikationsbias und etwaige Gegenbefunde. Trenne rechtliche Bewertung strikt von empirischem Wirkungsnachweis.',
+        '4. Bewerte Theorien und konkurrierende Erklärungen fair. Berücksichtige deutsche und internationale Evidenz und begründe die Übertragbarkeit auf deutsche Präventionspraxis.',
+        '5. Verwende präzise bibliografische Angaben: Autor(en), Titel, Jahr, Zeitschrift/Sammelband, Band/Heft, Verlag sowie DOI/ISBN/stabile URL nur wenn verifiziert. Keine erfundenen Titel, DOIs, Seitenzahlen, Zitate oder vermeintliche Bibliothekszugriffe.',
+        '6. Weise bei JEDER Schlüsselquelle genau einen Status aus: [Volltext geprüft] / [Abstract geprüft] / [Metadaten/Katalog geprüft] / [Volltextzugriff offen]. Ergänze eine Zugriffs-Spalte: [Open Access] / [HWR Lizenz] / [LBO Lizenz] / [Nur vor Ort] / [Fernleihe] / [Nicht geprüft]. Ein Katalognachweis belegt keine Lektüre. Für Seitenzitate nur tatsächlich eingesehene Originalseiten verwenden.',
+        '7. Keine Credentials oder MFA-Codes erfragen. Authentifizierung nur durch den Nutzer auf offiziellen Seiten. Keine Lizenzumgehung, kein automatisiertes massenhaftes Auslesen/Herunterladen und keine Ausleih-/Bestellaktionen ohne Freigabe.',
+        '8. Wenn ein Bibliothekstreffer nicht zugänglich ist, recherchiere öffentlich weiter und liefere konkrete Titel/DOI/Suchbegriffe sowie Bibliothek/Signatur, sofern verifiziert. Stelle eine gezielte Liste einzelner Volltexte zusammen, die der Nutzer rechtmäßig zur weiteren Auswertung bereitstellen kann.',
+        '',
+        'ERWARTETE ERGEBNISSTRUKTUR',
+        'A. Kurzantwort auf die Forschungsfrage mit Evidenzgrad und Grenzen.',
+        'B. Tatsächlich ausgeführte Suchwege, Datenbanken, Datum, Suchbegriffe, Auswahlkriterien.',
+        'C. Systematische Auswertung nach Teilfragen und konkurrierenden Erklärungen.',
+        'D. ' + form.querySelector('input[name="output"]:checked').value + ' mit Quellenmatrix: Autor/Jahr, Titel, Methode/Stichprobe, Befund/Outcome, Qualität/Limitationen, DOI/URL, Fundort/Bibliothek, tatsächlicher Prüfstatus.',
+        'E. Suchstrings für die ausgewählten Bibliotheken sowie getrennte Verfügbarkeitsprüfung über Open Access, HWR-EZProxy und LBO-ORBIS; priorisierte Liste noch fehlender Volltexte.',
+        'F. Schlussfolgerungen für Kriminalprävention / Kriminalpolitik sowie offene Forschungsfragen.',
+        '',
+        'Beginne jetzt. Überprüfe Zugriffsrechte tatsächlich und kennzeichne jede Recherche- und Zugriffslücke. Bei fehlendem Browserzugang keine Volltextlektüre behaupten und die öffentliche Recherche nicht abbrechen.'
+      ];
+      promptArea.value = lines.join('\n');
+      copyBtn.disabled = false;
+      dlBtn.disabled = false;
+      setStatus('Rechercheprompt erzeugt · ' + promptArea.value.length.toLocaleString('de-DE') + ' Zeichen.', 'success');
+      return true;
+    }
+
+    form.addEventListener('submit', event => { event.preventDefault(); generatePrompt(); });
+    form.addEventListener('reset', () => {
+      setTimeout(() => { promptArea.value=''; copyBtn.disabled=true; dlBtn.disabled=true; setStatus('Eingaben zurückgesetzt.'); }, 0);
+    });
+    document.getElementById('sample').addEventListener('click', () => {
+      form.elements.namedItem('project').value = 'Wirksamkeit kommunaler Präventionsprogramme gegen Jugendgewalt';
+      inputQuestion.value = 'Welche kommunalen Maßnahmen zur Prävention von Jugendgewalt zeigen in Deutschland und vergleichbaren europäischen Ländern nachweisbare Wirkungen auf Gewaltdelikte, Viktimisierung und Rückfälligkeit?';
+      form.elements.namedItem('subquestions').value = 'Welche Programme wurden mittels randomisierter oder quasi-experimenteller Designs evaluiert?\nWelche Zielgruppen und Wirkmechanismen werden untersucht?\nWie stark sind die Effekte, wie lange halten sie an?\nWelche Verzerrungen und Übertragungsgrenzen bestehen?';
+      form.elements.namedItem('context').value = 'Schwerpunkt kommunale, sozialräumliche und sekundäre Präventionsansätze. Unterscheide Programmevaluation, Wirkungsplausibilität und kausalen Nachweis; beachte Hell-/Dunkelfeld und unterschiedliche Deliktdefinitionen.';
+      form.elements.namedItem('type').value = 'Evaluation kriminalpräventiver Maßnahmen';
+      form.elements.namedItem('depth').value = 'Deep Dive: breite Suche, Gegenpositionen, Forschungslücken und Evidenzmatrix';
+      generatePrompt();
+    });
+    document.getElementById('sample2').addEventListener('click', () => {
+      form.elements.namedItem('project').value = 'Crime-as-a-Service und Rekrutierung für schwere Straftaten';
+      inputQuestion.value = 'Welche empirisch belegten Rekrutierungs- und Vermittlungsmechanismen von Crime-as-a-Service-Strukturen lassen sich in Europa nachweisen, und welche Ansätze der Prävention und Früherkennung sind wissenschaftlich plausibel oder evaluiert?';
+      form.elements.namedItem('subquestions').value = 'Welche Rollen spielen Onlineplattformen, soziale Netzwerke und persönliche Kontakte?\nWelche Abgrenzung zu organisierter Kriminalität, Einzeltätern und staatlich beauftragter Kriminalität ist empirisch möglich?\nWelche Belege beruhen auf Gerichtsurteilen, wissenschaftlichen Studien oder Behördenbewertungen?\nWelche Präventionsmaßnahmen wurden evaluiert?';
+      form.elements.namedItem('context').value = 'Keine Rückschlüsse auf eine staatliche Steuerung ohne belastbaren Beleg. Unterschied zwischen angeklagt, erwiesen, vermutet und nachrichtendienstlich bewertet strikt kennzeichnen. Keine personenbezogene Doxxing-Recherche.';
+      form.elements.namedItem('type').value = 'Scoping Review / Forschungsstand';
+      form.elements.namedItem('depth').value = 'Deep Dive: breite Suche, Gegenpositionen, Forschungslücken und Evidenzmatrix';
+      generatePrompt();
+    });
+    copyBtn.addEventListener('click', async () => {
+      if (!promptArea.value) return;
+      try {
+        if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(promptArea.value); }
+        else { promptArea.focus(); promptArea.select(); const ok = document.execCommand('copy'); if (!ok) throw new Error('Copy not supported'); }
+        setStatus('Prompt kopiert. Füge ihn jetzt in diesen Chat ein.', 'success');
+      } catch (err) {
+        promptArea.focus(); promptArea.select();
+        setStatus('Automatisches Kopieren nicht verfügbar. Text markiert – bitte manuell kopieren.', 'error');
+      }
+    });
+    dlBtn.addEventListener('click', () => {
+      if (!promptArea.value) return;
+      const filenameBase = (field('project') || 'Literaturrecherche').normalize('NFKD').replace(/[^a-zA-Z0-9_-]+/g,'_').replace(/^_+|_+$/g,'').slice(0,55) || 'Literaturrecherche';
+      const blob = new Blob([promptArea.value], { type:'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = filenameBase + '_Rechercheprompt.txt';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setStatus('Rechercheprompt als Textdatei exportiert.', 'success');
+    });
+  </script>
+</body>
+</html>
